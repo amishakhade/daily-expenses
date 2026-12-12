@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SpendWise{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_subtitle %}Welcome back! Here is your spending overview.{% endblock %}
+
+{% block content %}
+
+<section class="summary-cards">
+
+    <div class="summary-card purple-card">
+        <div class="summary-icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+            <p>Total Expenses</p>
+            <h2>₹ {{ "%.2f"|format(total) }}</h2>
+            <small>Overall spending</small>
+        </div>
+    </div>
+
+    <div class="summary-card green-card">
+        <div class="summary-icon">
+            <i class="fa-solid fa-calendar-days"></i>
+        </div>
+        <div>
+            <p>This Month</p>
+            <h2>₹ {{ "%.2f"|format(monthly_total) }}</h2>
+            <small>Current month spending</small>
+        </div>
+    </div>
+
+    <div class="summary-card orange-card">
+        <div class="summary-icon">
+            <i class="fa-solid fa-receipt"></i>
+        </div>
+        <div>
+            <p>Transactions</p>
+            <h2>{{ transaction_count }}</h2>
+            <small>Total records</small>
+        </div>
+    </div>
+
+</section>
+
+<section class="content-card">
+    <div class="section-header">
+        <div>
+            <h2>Recent Expenses</h2>
+            <p>Your latest spending activity</p>
+        </div>
+
+        <a class="outline-button"
+           href="{{ url_for('main.expense_history') }}">
+            View All
+        </a>
+    </div>
+
+    {% if recent_expenses %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Expense</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for expense in recent_expenses %}
+                <tr>
+                    <td>
+                        <strong>{{ expense["title"] }}</strong>
+                        <small>{{ expense["description"] or "No description" }}</small>
+                    </td>
+                    <td>
+                        <span class="category-badge">
+                            {{ expense["category"] }}
+                        </span>
+                    </td>
+                    <td>{{ expense["expense_date"] }}</td>
+                    <td class="amount">₹ {{ "%.2f"|format(expense["amount"]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-receipt"></i>
+        <h3>No expenses yet</h3>
+        <p>Start tracking your spending today.</p>
+        <a class="primary-button" href="{{ url_for('main.add_expense') }}">
+            Add Expense
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<section class="quick-action">
+    <div>
+        <h2>Ready to add a new expense?</h2>
+        <p>Keep your records updated and stay in control of your finances.</p>
+    </div>
+
+    <a class="primary-button" href="{{ url_for('main.add_expense') }}">
+        <i class="fa-solid fa-plus"></i>
+        Add Expense
+    </a>
+</section>
+
+{% endblock %}

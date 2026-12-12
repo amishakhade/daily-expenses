@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SpendWise{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-wallet"></i>
+            <span>SpendWise</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="{{ url_for('main.dashboard') }}">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('main.add_expense') }}">
+                <i class="fa-solid fa-circle-plus"></i>
+                Add Expense
+            </a>
+
+            <a href="{{ url_for('main.expense_history') }}">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Expense History
+            </a>
+
+            <a href="{{ url_for('main.reports') }}">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p>Track better.<br>Spend smarter.</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
+                <p>{% block page_subtitle %}Manage your personal finances{% endblock %}</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                    <strong>My Account</strong>
+                    <small>Personal User</small>
+                </div>
+            </div>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            <p>© 2026 SpendWise. Manage your money smartly.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

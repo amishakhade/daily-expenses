@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Expense History - SpendWise{% endblock %}
+{% block page_heading %}Expense History{% endblock %}
+{% block page_subtitle %}Review all your recorded expenses{% endblock %}
+
+{% block content %}
+
+<section class="content-card">
+    <div class="section-header">
+        <div>
+            <h2>All Expenses</h2>
+            <p>Complete history of your transactions</p>
+        </div>
+
+        <a class="primary-button"
+           href="{{ url_for('main.add_expense') }}">
+            <i class="fa-solid fa-plus"></i>
+            Add Expense
+        </a>
+    </div>
+
+    {% if expenses %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Expense</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>
+                        <strong>{{ expense["title"] }}</strong>
+                        <small>{{ expense["description"] or "No description" }}</small>
+                    </td>
+
+                    <td>
+                        <span class="category-badge">
+                            {{ expense["category"] }}
+                        </span>
+                    </td>
+
+                    <td>{{ expense["expense_date"] }}</td>
+
+                    <td class="amount">
+                        ₹ {{ "%.2f"|format(expense["amount"]) }}
+                    </td>
+
+                    <td>
+                        <a class="action-button delete-button"
+                           href="{{ url_for('main.delete_expense', expense_id=expense['id']) }}"
+                           onclick="return confirm('Delete this expense?')">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-folder-open"></i>
+        <h3>No expenses found</h3>
+        <p>Your expense history is empty.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}
