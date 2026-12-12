@@ -56,20 +56,37 @@
     <main class="main-content">
 
         <header class="topbar">
-            <div>
-                <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
-                <p>{% block page_subtitle %}Manage your personal finances{% endblock %}</p>
+            <header class="topbar">
+    <div>
+        <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
+        <p>
+            {% block page_subtitle %}
+            Manage your personal finances
+            {% endblock %}
+        </p>
+    </div>
+
+    {% if session.get("user_id") %}
+        <div class="user-profile">
+            <div class="user-icon">
+                <i class="fa-solid fa-user"></i>
             </div>
 
-            <div class="user-profile">
-                <div class="user-icon">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div>
-                    <strong>My Account</strong>
-                    <small>Personal User</small>
-                </div>
+            <div>
+                <strong>{{ session.get("user_name") }}</strong>
+                <small>
+                    <a href="{{ url_for('main.logout') }}">Logout</a>
+                </small>
             </div>
+        </div>
+    {% else %}
+        <a class="primary-button"
+           href="{{ url_for('main.login') }}">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+        </a>
+    {% endif %}
+</header>
         </header>
 
         {% block content %}{% endblock %}

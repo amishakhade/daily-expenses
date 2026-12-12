@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 
 {% block title %}Reports - SpendWise{% endblock %}
+
 {% block page_heading %}Reports{% endblock %}
-{% block page_subtitle %}Analyze your spending habits{% endblock %}
+
+{% block page_subtitle %}
+Analyze your spending habits
+{% endblock %}
 
 {% block content %}
 
 <section class="report-summary">
+
     <div class="report-total-card">
         <div class="report-total-icon">
             <i class="fa-solid fa-chart-pie"></i>
@@ -20,15 +25,21 @@
     </div>
 
     <div class="report-info-card">
-        <i class="fa-solid fa-layer-group"></i>
+        <div class="report-info-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+
         <div>
             <p>Categories Used</p>
             <h2>{{ category_reports|length }}</h2>
+            <span>Expense categories</span>
         </div>
     </div>
+
 </section>
 
 <section class="content-card report-card-large">
+
     <div class="section-header">
         <div>
             <h2>Spending Breakdown</h2>
@@ -41,7 +52,9 @@
     {% if category_reports %}
 
         {% for report in category_reports %}
+
         <div class="category-report">
+
             <div class="category-report-top">
                 <div class="category-name">
                     <span class="category-dot"></span>
@@ -54,35 +67,44 @@
             </div>
 
             {% if total > 0 %}
+           
                 {% set percentage = (report["total"] / total * 100) %}
             {% else %}
                 {% set percentage = 0 %}
             {% endif %}
 
             <div class="progress-background">
-                <div class="progress-fill"
-                     style="width: {{ percentage }}%;">
-                </div>
-            </div>
+    <div class="progress-fill"
+         style="width: {{ percentage }}%;">
+    </div>
+</div>
 
             <div class="category-percentage">
                 {{ "%.1f"|format(percentage) }}% of total spending
             </div>
+
         </div>
+
         {% endfor %}
 
     {% else %}
+
         <div class="empty-state">
             <i class="fa-solid fa-chart-simple"></i>
+
             <h3>No report data available</h3>
+
             <p>Add expenses to see your spending breakdown.</p>
 
             <a class="primary-button"
                href="{{ url_for('main.add_expense') }}">
+                <i class="fa-solid fa-plus"></i>
                 Add Expense
             </a>
         </div>
+
     {% endif %}
+
 </section>
 
 <section class="report-tip">
@@ -91,9 +113,10 @@
     </div>
 
     <div>
-        <h3>Smart spending tip</h3>
+        <h3>Smart Spending Tip</h3>
+
         <p>
-            Reviewing your categories regularly can help you identify
+            Review your spending categories regularly to identify
             unnecessary expenses and improve your budget.
         </p>
     </div>
